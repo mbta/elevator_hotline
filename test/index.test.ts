@@ -45,6 +45,7 @@ test("reports an error to Sentry if the http client fails", async () => {
 
   try {
     await call(handler);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- ignore `err`, as we do not assert on it
   } catch (err: unknown) {
     // intentionally allow the error to occur for test assertions
   }
