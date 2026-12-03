@@ -4,6 +4,7 @@ import { createDefaultPreset } from "ts-jest";
 const config = {
   ...createDefaultPreset(),
   testEnvironment: "node",
+  setupFilesAfterEnv: ["<rootDir>/test/setupTests.ts"],
 };
 
 export default config;
