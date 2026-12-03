@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import * as Sentry from "@sentry/node";
 import { handler } from "../src/index";
 import * as api_client from "../src/api_client";
 import * as data from "./data";
@@ -24,7 +25,7 @@ const north_example =
 const quincy_adams_example =
   '<speak><emphasis level="moderate"> Quincy Adams </emphasis> ongoing elevator closure <break time="1s"/> Example header. . example description <break time="1s"/> </speak>';
 
-test("logs error if http client fails", async () => {
+test("logs error if the http client fails", async () => {
   console.log = jest.fn();
   const msg = "Service Unavailable";
   jest.spyOn(api_client, "get").mockImplementation(() => Promise.reject(msg));
@@ -36,6 +37,23 @@ test("logs error if http client fails", async () => {
   }
 
   expect(console.log).toHaveBeenCalledWith(`Error: ${msg}`);
+});
+
+test("reports an error to Sentry if the http client fails", async () => {
+  const msg = "Service Unavailable";
+  jest.spyOn(api_client, "get").mockImplementation(() => Promise.reject(msg));
+
+  try {
+    await call(handler);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- ignore `err`, as we do not assert on it
+  } catch (err: unknown) {
+    // intentionally allow the error to occur for test assertions
+  }
+
+  expect(jest.isMockFunction(Sentry.init)).toBe(true);
+  expect(Sentry.init).toHaveBeenCalled();
+  expect(Sentry.captureException).toHaveBeenCalledWith(msg);
+  expect(Sentry.flush).toHaveBeenCalled();
 });
 
 test("if http client gets no alerts responds all lines okay", async () => {
