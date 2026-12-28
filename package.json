@@ -6,13 +6,13 @@
     "test": "jest"
   },
   "dependencies": {
-    "@aws-sdk/client-secrets-manager": "^3.1189.0",
-    "@sentry/node": "^11.27.0"
+    "@aws-sdk/client-secrets-manager": "^3.1194.0",
+    "@sentry/node": "^11.29.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tsconfig/node24": "^24.0.6",
-    "@types/aws-lambda": "^8.10.165",
+    "@types/aws-lambda": "^8.10.166",
     "@types/node": "^24.11.2",
     "esbuild": "^0.28.2",
     "eslint-config-prettier": "^10.2.0",
